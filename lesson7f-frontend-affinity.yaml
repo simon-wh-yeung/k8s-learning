@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend-affinity-demo
+  labels:
+    app: frontend
+spec:
+  affinity:
+    podAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app: backend
+          topologyKey: kubernetes.io/hostname
+  containers:
+    - name: nginx
+      image: nginx:1.30
+      ports:
+        - containerPort: 80
