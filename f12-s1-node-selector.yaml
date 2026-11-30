@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: f12-s1-node-selector
+spec:
+  nodeSelector:
+    environment: staging
+  containers:
+    - name: nginx
+      image: nginx:1.30
+      ports:
+        - containerPort: 80
