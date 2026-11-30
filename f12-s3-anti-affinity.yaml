@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: f12-s3-ha-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: f12-ha-app
+  template:
+    metadata:
+      labels:
+        app: f12-ha-app
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: f12-ha-app
+              topologyKey: kubernetes.io/hostname
+      containers:
+        - name: nginx
+          image: nginx:1.30
+          ports:
+            - containerPort: 80
