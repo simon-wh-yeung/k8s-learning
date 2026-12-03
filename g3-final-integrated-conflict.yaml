@@ -12,6 +12,11 @@ spec:
       labels:
         app: g3-final-integrated-conflict
     spec:
+      tolerations:
+        - key: "dedicated"
+          operator: "Equal"
+          value: "production"
+          effect: "NoSchedule"
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
