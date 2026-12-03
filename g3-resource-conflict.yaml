@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: g3-resource-conflict
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: g3-resource-conflict
+  template:
+    metadata:
+      labels:
+        app: g3-resource-conflict
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: environment
+                    operator: In
+                    values:
+                      - production
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 80
+              preference:
+                matchExpressions:
+                  - key: storage
+                    operator: In
+                    values:
+                      - ssd
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: production
+          effect: NoSchedule
+      containers:
+        - name: nginx
+          image: nginx:1.30
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "13"
+              memory: "64Mi"
+            limits:
+              cpu: "14"
+              memory: "128Mi"
