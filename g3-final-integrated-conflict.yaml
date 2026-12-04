@@ -43,7 +43,7 @@ spec:
             - containerPort: 80
           resources:
             requests:
-              cpu: "3"
+              cpu: "2"
               memory: 64Mi
             limits:
               cpu: "4"
