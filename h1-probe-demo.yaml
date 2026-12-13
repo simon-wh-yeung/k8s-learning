@@ -37,7 +37,7 @@ spec:
 
           readinessProbe:
             httpGet:
-              path: /
+              path: /nonexistent
               port: 80
             periodSeconds: 5
             failureThreshold: 3
