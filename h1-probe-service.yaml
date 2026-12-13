@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: h1-probe-service
+  namespace: lesson7h
+spec:
+  selector:
+    app: h1-probe-demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+  type: ClusterIP
