@@ -44,7 +44,7 @@ spec:
 
           livenessProbe:
             httpGet:
-              path: /nonexistent
+              path: /
               port: 80
             periodSeconds: 10
             failureThreshold: 3
