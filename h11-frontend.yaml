@@ -1,0 +1,41 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: h11-frontend
+  namespace: lesson7h
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: h11-frontend
+  template:
+    metadata:
+      labels:
+        app: h11-frontend
+    spec:
+      nodeSelector:
+        environment: production
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: production
+          effect: NoSchedule
+      containers:
+        - name: nginx
+          image: nginx:1.30
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
