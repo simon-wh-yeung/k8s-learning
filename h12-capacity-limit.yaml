@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: h12-capacity-limit
+  namespace: lesson7h12
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: h12-capacity-limit
+  template:
+    metadata:
+      labels:
+        app: h12-capacity-limit
+    spec:
+      nodeSelector:
+        environment: production
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: production
+          effect: NoSchedule
+      containers:
+        - name: capacity-demo
+          image: nginx:1.30
+          resources:
+            requests:
+              cpu: "11"
+              memory: 64Mi
