@@ -21,3 +21,9 @@ rules:
       - get
       - list
       - watch
+
+  - apiGroups: [""]
+    resources:
+      - pods/log
+    verbs:
+      - get
