@@ -1,0 +1,88 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: production-frontend
+  namespace: lesson8-production
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: production-frontend
+  template:
+    metadata:
+      labels:
+        app: production-frontend
+    spec:
+      serviceAccountName: frontend-sa
+      automountServiceAccountToken: false
+
+      nodeSelector:
+        environment: production
+
+      tolerations:
+        - key: dedicated
+          operator: Equal
+          value: production
+          effect: NoSchedule
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: frontend
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - |
+              mkdir -p /www
+              echo "Production frontend is running" > /www/index.html
+              exec httpd -f -p 8080 -h /www
+
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+
+          volumeMounts:
+            - name: web-content
+              mountPath: /www
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+      volumes:
+        - name: web-content
+          emptyDir: {}
