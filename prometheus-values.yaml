@@ -1,0 +1,30 @@
+server:
+  replicaCount: 1
+
+  retention: "2d"
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  persistentVolume:
+    enabled: false
+
+alertmanager:
+  enabled: true
+
+  persistence:
+    enabled: false
+
+kube-state-metrics:
+  enabled: true
+
+prometheus-node-exporter:
+  enabled: false
+
+prometheus-pushgateway:
+  enabled: false
