@@ -23,6 +23,20 @@ alertmanager:
 kube-state-metrics:
   enabled: true
 
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: lesson9-test-alerts
+        rules:
+          - alert: AlwaysFiringTestAlert
+            expr: vector(1)
+            for: 30s
+            labels:
+              severity: test
+            annotations:
+              summary: "This is a Kubernetes monitoring test alert"
+              description: "Testing the Prometheus to Alertmanager alerting pipeline."
+
 prometheus-node-exporter:
   enabled: false
 
