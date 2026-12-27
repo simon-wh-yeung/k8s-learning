@@ -1,0 +1,24 @@
+### Monitoring Tools - Local ###
+
+To start up the monitoring tools, do the followings:
+
+## Prometheus Server##
+
+kubectl port-forward \
+  -n monitoring \
+  svc/prometheus-server \
+  9090:80
+
+http://localhost:9090/?utm_source=chatgpt.com
+
+## Grafana ##
+
+kubectl port-forward -n monitoring svc/grafana 3000:80
+
+http://localhost:3000/?utm_source=chatgpt.com
+
+## Prometheus Alert Manager ##
+
+kubectl port-forward -n monitoring svc/prometheus-alertmanager 9093:9093
+
+http://localhost:9093/?utm_source=chatgpt.com
