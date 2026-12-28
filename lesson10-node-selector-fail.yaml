@@ -5,7 +5,7 @@ metadata:
   namespace: lesson10-lab
 spec:
   nodeSelector:
-    environment: testing
+    environment: production
   containers:
     - name: nginx
       image: nginx:1.29
