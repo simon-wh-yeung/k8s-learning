@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: selector-fail
+  namespace: lesson10-lab
+spec:
+  nodeSelector:
+    environment: testing
+  containers:
+    - name: nginx
+      image: nginx:1.29
