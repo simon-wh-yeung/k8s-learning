@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: taint-fail
+  namespace: lesson10-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.29
+      resources:
+        requests:
+          cpu: "100m"
+          memory: "64Mi"
