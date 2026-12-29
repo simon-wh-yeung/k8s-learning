@@ -10,4 +10,4 @@ spec:
       resources:
         requests:
           cpu: "100m"
-          memory: "10Gi"
+          memory: "256Mi"
