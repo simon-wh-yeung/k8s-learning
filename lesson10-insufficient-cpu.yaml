@@ -9,5 +9,5 @@ spec:
       image: nginx:1.29
       resources:
         requests:
-          cpu: "20"
+          cpu: "500m"
           memory: "32Mi"
