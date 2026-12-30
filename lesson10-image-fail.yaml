@@ -6,4 +6,4 @@ metadata:
 spec:
   containers:
     - name: nginx
-      image: nginx:does-not-exist-lesson10
+      image: nginx:1.29
