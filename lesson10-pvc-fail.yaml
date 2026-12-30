@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: storage-fail
+  namespace: lesson10-lab
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: nonexistent-storage
+  resources:
+    requests:
+      storage: 1Gi
