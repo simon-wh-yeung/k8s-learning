@@ -6,7 +6,7 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
-  storageClassName: nonexistent-storage
+  storageClassName: hostpath
   resources:
     requests:
       storage: 1Gi
