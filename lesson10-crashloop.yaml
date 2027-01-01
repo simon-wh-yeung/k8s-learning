@@ -12,5 +12,5 @@ spec:
         - -c
         - |
           echo "Application starting..."
-          echo "ERROR: Database connection failed"
-          exit 1
+          echo "Database connection successful"
+          exec sleep 3600
