@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-fail
+  namespace: lesson10-lab
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.29
+      env:
+        - name: APP_MODE
+          valueFrom:
+            configMapKeyRef:
+              name: app-settings
+              key: APP_MODE
