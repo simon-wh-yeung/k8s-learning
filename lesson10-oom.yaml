@@ -17,6 +17,6 @@ spec:
           time.sleep(3600)
       resources:
         requests:
-          memory: 32Mi
+          memory: 64Mi
         limits:
-          memory: 32Mi
+          memory: 256Mi
